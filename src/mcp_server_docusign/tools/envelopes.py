@@ -179,7 +179,6 @@ def register_envelope_tools(mcp: FastMCP, ds_client: DocuSignClient) -> None:
             "createdDateTime": envelope.created_date_time,
             "sentDateTime": envelope.sent_date_time,
             "deliveredDateTime": envelope.delivered_date_time,
-            "signedDateTime": envelope.signed_date_time,
             "completedDateTime": envelope.completed_date_time,
             "declinedDateTime": envelope.declined_date_time,
             "voidedDateTime": envelope.voided_date_time,
@@ -207,8 +206,9 @@ def register_envelope_tools(mcp: FastMCP, ds_client: DocuSignClient) -> None:
 
         # Build options
         options = {}
-        if from_date:
-            options["from_date"] = from_date
+        # DocuSign 要求必须有 from_date(或 envelope_ids);不传时默认远期起点,
+        # 使无参调用能列出全部信封,而不是报 INVALID_REQUEST_PARAMETER。
+        options["from_date"] = from_date or "2000-01-01T00:00:00Z"
         if to_date:
             options["to_date"] = to_date
         if status:

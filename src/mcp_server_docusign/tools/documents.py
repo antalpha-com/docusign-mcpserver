@@ -42,7 +42,7 @@ def register_document_tools(mcp: FastMCP, ds_client: DocuSignClient) -> None:
                     "type": doc.type,
                     "uri": doc.uri,
                     "order": doc.order,
-                    "pages": doc.pages,
+                    "pages": len(doc.pages) if doc.pages else None,
                 }
                 for doc in result.envelope_documents
             ]
